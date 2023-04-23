@@ -191,13 +191,18 @@ ul {
   }
 }
 
-
+.intro-text {
+  display: flex; 
+  flex-direction: column; 
+  justify-content: space-evenly;
+}
 
 
 .intro-text p {
   text-align: left;
   margin: 10px 0;
   font-size: 24px;
+
 }
 
 
@@ -447,3 +452,19 @@ ul {
   max-width: 100%
 }
 
+
+.inputForm {
+  display: flex; 
+  flex-direction: column; 
+  justify-content: space-evenly;
+}
+
+#signupButton {
+  font-size: 2rem; 
+}
+
+#emailInput {
+  margin-bottom: 1rem; 
+  padding: 0.5rem; 
+  font-size: 2rem; 
+}
