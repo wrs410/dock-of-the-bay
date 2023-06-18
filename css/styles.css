@@ -468,3 +468,12 @@ ul {
   padding: 0.5rem; 
   font-size: 2rem; 
 }
+
+#emailform {
+  padding-top: 1rem;
+  padding-bottom: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
