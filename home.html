@@ -13,6 +13,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./css/styles.css">
     <link rel="icon" type="image/png" href="./media/cra-sign-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap" rel="stylesheet">
 </head>
 
 
@@ -52,30 +55,38 @@
             <div class="x"><span>✕</span></div>
             <nav class = "burger-menu">
                 <ul class = "burger-list">
-                    <a class = "mobile-button" href="#prices"><li class = "button-mobile b11">PRICES</li></a>
-                    <a class = "mobile-button" href="#map"><li class = "button-mobile b22">LOCATION</li></a>
+                    <a class = "mobile-button" href = "./home.html"> <li class="button-mobile">HOME</li> </a>
+                    <a class = "mobile-button" href="./prices.html"><li class = "button-mobile b11"> PRICES</li></a>
+                    <a class = "mobile-button" href="./location.html"><li class = "button-mobile b22">LOCATION</li></a>
+                    <a class = "mobile-button" href="./pictures.html"><li class = "button-mobile b22">PICTURES</li></a>
                     <a class = "mobile-button" href="tel:410-991-5331"><li class = "button-mobile b33">CONTACT</li></a>
                 </ul>
             </nav>
         </div>
     </div>
     <div class = "content">
+        <div class = "blurb">
+          <p>OPEN FOR THE 2024 SEASON ON MAY 10</p>
+        </div>
         <header class = "main-header">
-            
 
-              <img id = "icon-image" style = "max-width:125px;" src="./media/cra-sign-icon.png" alt="Dock of the Bay Seafood">
-              <h1 class="head-desktop">Dock of the Bay Seafood</h1>
-              <h1 class="head-mobile">Dock of the Bay</h1>
-              <a href="https://www.facebook.com/BillScerbocrabtruck"><img src="./media/fb.png" style = "max-width: 30px;" alt="facebook"></a>
-
+              <img id = "icon-image" style = "max-width:175px;" src="./media/cra-sign-icon.png" alt="Dock of the Bay Seafood">
+              <!-- <h1 class="head-desktop">DOCK OF THE BAY SEAFOOD</h1> -->
+              <h1 class="head-mobile">DOCK OF THE <br /> BAY SEAFOOD</h1>
 
             <nav class="menu-desktop">
+
                 <ul class = "menu-list">
                   
-                    <li class = "button b1"><a href="#prices">PRICES</a></li>
-                    <li class = "button b2"><a href="#map">LOCATION</a></li>
+                    <li class = "button b1 selected"> <a href="./home.html">HOME</a> </li>
+                    <li class = "button b1"><a href="./prices.html">PRICES</a></li>
+                    <li class = "button b2"><a href="./location.html">LOCATION</a></li>
+                    <li class = "button b2"><a href="./pictures.html">PICTURES</a></li>
                     <li class = "button b3"><a href="tel:410-991-5331">CONTACT</a></li>
                 </ul>
+                <a href="https://www.facebook.com/BillScerbocrabtruck"><img src="./media/fb.png" style = "max-width: 32px; margin: 4px 0 0 10px;  " alt="facebook"></a>
+
+
             </nav>
         
             <nav class = "menu-mobile">
@@ -83,14 +94,29 @@
             </nav>
         </header>
         <main class = "main-main">
+            <section id = "jumbo-box">
+              <div class="jumbotron">
+                  <div class="sidebox">
+                    <h2>Welcome to <br />Dock of the Bay Seafood</h2>
+                    <h3 class = "white">WE ARE OPEN FOR THE SEASON MAY 10</h3>
+                  </div>
+              </div>
+            </section>
             <section id = "default" class = "intro-box">
               <div class="intro-area">
-                <img class = "large-image" src="./media/store.JPG" alt="">
+                <img class = "large-image" src="./media/truck_image.png" alt="">
                 <div class="intro-text">
                   <p class = "slideup">Dock of the Bay Seafood has been catching and selling fresh seafood out of southern Maryland since 1982.</p>
 
-                  <p style = "text-align: center;">WE NOW HAVE SOFT CRABS!!!</p>
-                  <img class = "slideup" style = "transform: rotate(-90deg); max-width: 175px; margin: 0 auto;" src = "./media/softcrabs.jpeg">
+                  <!-- <p style = "text-align: center;">WE NOW HAVE SOFT CRABS!!!</p>
+                  <img class = "slideup" style = "transform: rotate(-90deg); max-width: 175px; margin: 0 auto;" src = "./media/softcrabs.jpeg"> -->
+
+
+
+                  <div class="emailform">
+                    <h2>Sign Up for our Mailing List</h2> <br />
+                    <form style = "margin: auto;" action="https://squareup.com/outreach/Da4Ly3/subscribe" method="POST" target="_blank"><input type="email" name="email_address" placeholder="Your Email Address" style="height: 38px; padding: 0 16px; font-size: 14px; border: 1px solid #bec3c8; border-radius: 3px; margin-right: 8px; font-family: 'Helvetica Neue', Helvetica, sans-serif;"><input type="hidden" name="embed" value="true"><button type="submit" style="cursor: pointer; background-color: #5a97c4; color: white; height: 40px; border: 0; border-radius: 3px; font-size: 14px; padding: 0 16px; font-family: 'Helvetica Neue', Helvetica, sans-serif; font-weight: 500;">Join Now</button></form>
+                  </div>
 
                   <div style = "display: flex; flex-direction: row; justify-content: center; align-items: center; margin: 0 auto; gap:2rem;">
                     <p style = "text-align: center; margin-top: 20px;" class="slideup">PHONE: <br /><a href="tel:410-991-5331">410-991-5331</a>
@@ -98,6 +124,7 @@
                     <p style = "text-align: center; margin-top: 20px;" class="slideup">We're on <br /><a target = "_blank" href = "https://www.facebook.com/BillScerbocrabtruck">Facebook</a>
                     </p>
                   </div>
+
 
 
                   
@@ -112,58 +139,42 @@
               
             </section>
 
-            <section id="prices">
+ 
 
-              <h2>PRICES</h2>
-                  <div class="chalkboard">
-                    <h3>Today's Prices</h3>
-                    <h3>CALL FOR PRICES (<a style = "color:lightblue; font-weight: normal" href = "tel:410-991-5331">410-991-5331</a>)</h3>
-                    <!-- <div class="price-grid">
-                      <div class="col">
-                        <p class="col-header">Crabs</p>
-                      </div>
-                      <div class="col">
-                        <p class="col-header">Seafood</p>
-                      </div>
-                      <div class="col">
-                        <p class="col-header">Accessories</p>
-                      </div>
-                    </div> -->
-                  </div>
+ 
 
-
-                  
-            </section>
-
-
-            <section id="emailform">
-              <h2>Sign Up for CrabMail</h2> <br />
-              <form action="https://squareup.com/outreach/Da4Ly3/subscribe" method="POST" target="_blank"><input type="email" name="email_address" placeholder="Your Email Address" style="height: 38px; padding: 0 16px; font-size: 14px; border: 1px solid #bec3c8; border-radius: 3px; margin-right: 8px; font-family: 'Helvetica Neue', Helvetica, sans-serif;"><input type="hidden" name="embed" value="true"><button type="submit" style="cursor: pointer; background-color: #5a97c4; color: white; height: 40px; border: 0; border-radius: 3px; font-size: 14px; padding: 0 16px; font-family: 'Helvetica Neue', Helvetica, sans-serif; font-weight: 500;">Join Now</button></form>
-
-            </section>
-
-
-            <section id="map">
-
-              <h2>LOCATION</h2>
-              <p>We are now located on Friendship Road, just off the traffic circle <br> (at the intersection of Route 2 and Friendship Road).  <br />The truck is adjacent to the Friendship Post Office.</p>
-              <div class = "map-frame deskmap"><iframe width="100%" height="600" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=4%20Friendship%20Road,%20Friendship,%20Maryland+(Dock%20of%20the%20Bay%20Seafood)&amp;t=&amp;z=18&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"><a href="https://www.maps.ie/distance-area-calculator.html">measure acres/hectares on map</a></iframe></div>
-              <div class = "map-frame mobilemap"><iframe width="100%" height="300" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https://maps.google.com/maps?width=100%25&amp;height=600&amp;hl=en&amp;q=4%20Friendship%20Road,%20Friendship,%20Maryland+(Dock%20of%20the%20Bay%20Seafood)&amp;t=&amp;z=18&amp;ie=UTF8&amp;iwloc=B&amp;output=embed"><a href="https://www.maps.ie/distance-area-calculator.html">measure acres/hectares on map</a></iframe></div>
-
-
-
-            </section>
-
-            <section id = "image-section">
-              <img src="./media/bill.jpeg" alt="">
-              <img src="./media/bushel.JPG" alt="">
-              <img src="./media/dad_old.JPG" alt="">
-            </section>
-            <p style = "text-align: center; margin-top: 1rem;">2023, Dock of the Bay Seafood</p>
+ 
+ 
+ 
+   
 
         </main>
         <footer>
-        
+          <div class="footer-box">
+            <div class="footer-col">
+              <div class="footer-col-2">
+                <h4 style = "margin-bottom: 0.25rem;">Phone</h4>
+                <p style = "margin-bottom: 0.5rem;">410-991-5331</p>
+              </div>
+
+              <div class="footer-col2">
+                <h4 style = "margin-bottom: 0.25rem;">Address</h4>
+                <p style = "margin-bottom: 0.5rem;">4 Friendship Rd <br />Friendship, MD 20758</p>
+              </div>
+            </div>
+  
+            <div class="footer-col">
+              <div>
+                <h4 style = "margin-bottom: 0.25rem;">Store Hours</h4>
+                <p>Monday-Thursday: Closed</p>
+                <p>Friday: 3:00pm-6:00pm</p>
+                <p>Saturday: 12:00pm-6:00pm</p>
+                <p>Sunday: 12:00pm-6:00pm</p>
+                <p><i>Hours Subject to Change Weekly</i></p>
+              </div>
+            </div>
+          </div>
+          <p style = "text-align: center; font-size: 1rem; margin: 0">2024, Dock of the Bay Seafood</p>
         </footer>   
     </div> 
 </body>
