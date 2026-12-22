@@ -1,0 +1,27 @@
+services:
+  web:
+    build:
+      context: .
+    ports:
+      - "127.0.0.1:${PORT:-8080}:3000"
+    environment:
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-dock-local-preview}
+      SEED_DEMO: ${SEED_DEMO:-true}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      SQUARE_ENVIRONMENT: ${SQUARE_ENVIRONMENT:-sandbox}
+      SQUARE_ACCESS_TOKEN: ${SQUARE_ACCESS_TOKEN:-}
+      SQUARE_LOCATION_ID: ${SQUARE_LOCATION_ID:-}
+      SQUARE_WEBHOOK_SIGNATURE_KEY: ${SQUARE_WEBHOOK_SIGNATURE_KEY:-}
+      SQUARE_WEBHOOK_NOTIFICATION_URL: ${SQUARE_WEBHOOK_NOTIFICATION_URL:-}
+      SMS_ENABLED: ${SMS_ENABLED:-false}
+      SMS_MODE: ${SMS_MODE:-test}
+      SMS_TEST_TO: ${SMS_TEST_TO:-}
+      TWILIO_ACCOUNT_SID: ${TWILIO_ACCOUNT_SID:-}
+      TWILIO_API_KEY_SID: ${TWILIO_API_KEY_SID:-}
+      TWILIO_API_KEY_SECRET: ${TWILIO_API_KEY_SECRET:-}
+      TWILIO_FROM_NUMBER: ${TWILIO_FROM_NUMBER:-}
+    volumes:
+      - stand-data:/app/data
+    restart: unless-stopped
+volumes:
+  stand-data:

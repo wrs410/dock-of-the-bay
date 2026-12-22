@@ -1,0 +1,33 @@
+services:
+  - type: web
+    name: dock-of-the-bay-demo
+    runtime: docker
+    branch: render-demo
+    region: virginia
+    plan: 0.5c-512mb
+    numInstances: 1
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeployTrigger: "off"
+    disk:
+      name: stand-data
+      mountPath: /app/data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DB_PATH
+        value: /app/data/store.sqlite
+      - key: ADMIN_PASSWORD
+        generateValue: true
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: SEED_DEMO
+        value: "true"
+      - key: SQUARE_ENVIRONMENT
+        value: sandbox
+      - key: SMS_ENABLED
+        value: "false"
+      - key: SMS_MODE
+        value: test

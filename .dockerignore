@@ -1,0 +1,14 @@
+.git
+.DS_Store
+.vscode
+Dockerfile
+docker-compose*.yml
+README.md
+node_modules
+dist
+build
+coverage
+.angular
+.env
+data
+*.sqlite*

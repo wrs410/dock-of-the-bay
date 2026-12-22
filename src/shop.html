@@ -1,0 +1,31 @@
+<section class="page-heading wrap"><h1>Prices & pickup orders</h1><p>Pickup requests require phone confirmation.</p></section>
+@if (receipt(); as received) {
+  <section class="receipt wrap" aria-live="polite"><p class="eyebrow">REQUEST RECEIVED</p><h2>Thanks, {{name}}!</h2><p>Your reference is <strong>{{received.reference}}</strong>.</p><div class="notice"><strong>We'll call you to confirm.</strong><p>This is a request, not a confirmed reservation. Please wait for our call before heading to the stand.</p></div><dl><div><dt>Pickup date</dt><dd>{{friendlyDay(received.date)}}</dd></div><div><dt>Pickup spot</dt><dd>4 Friendship Road, Friendship, MD</dd></div><div><dt>Estimated total</dt><dd>{{received.total_cents / 100 | currency}}</dd></div><div><dt>Payment</dt><dd>Pay at pickup. Nothing charged online.</dd></div></dl><p>Save your reference. Questions? <a href="tel:4109915331">410-991-5331</a></p><button class="secondary" (click)="receipt.set(null); load(received.date)">Back to the daily list</button></section>
+} @else {
+  <div class="wrap">
+    @if (menu()?.demo) { <div class="demo-banner">Local preview · Items and prices below are examples for trying the order flow.</div> }
+    @if (error()) { <div class="error" role="alert">{{error()}} <button class="link-button" (click)="load(menu()?.date)">Refresh availability</button></div> }
+    @if (loading()) { <p class="empty" role="status">Checking the daily list…</p> }
+    @if (menu(); as daily) {
+      <div class="shop-toolbar"><div><label for="pickup-date">Pickup date</label><select id="pickup-date" [ngModel]="daily.date" (ngModelChange)="load($event)" [disabled]="loading() || submitting()">@for (date of dates(daily); track date) { <option [value]="date">{{friendlyDay(date)}}</option> }</select></div><p class="muted">Pickup at 4 Friendship Road<br>We'll confirm the time by phone.</p></div>
+      <div class="shop-layout">
+        <section aria-label="Daily items"><div class="filters" aria-label="Item categories">@for (category of categories(); track category) { <button class="filter" [class.active]="filter() === category" [attr.aria-pressed]="filter() === category" (click)="filter.set(category)">{{category}}</button> }</div>
+          @if (!visible().length) { <div class="empty"><h2>{{daily.items.length ? 'Nothing in this category today.' : 'The daily list is not posted yet.'}}</h2><p>Give us a call for today's availability and hours.</p><a href="tel:4109915331" class="button">Call 410-991-5331</a></div> }
+          <div class="product-list">@for (item of visible(); track item.id) {
+            <article class="product" [class.sold-out]="item.available === 0">
+              @if (item.image) { <img [src]="'/media/' + item.image" [alt]="item.name" loading="lazy"> }
+              <div class="product-copy"><p class="eyebrow">{{item.category}}</p><h2>{{item.name}}</h2><p>{{item.description}}</p><div class="price">{{item.price_cents / 100 | currency}} <span>/ {{item.unit}}</span></div><p class="stock">{{item.available ? item.available + ' ' + item.unit + ' available' : 'Sold out for this day'}}</p></div>
+              <div class="quantity"><button class="secondary" [attr.aria-label]="'Remove one ' + item.name" [disabled]="!basket.quantity(item.id) || submitting()" (click)="add(item,-1)">−</button><output [attr.aria-label]="item.name + ' quantity'">{{basket.quantity(item.id)}}</output><button [attr.aria-label]="'Add one ' + item.name" [disabled]="basket.quantity(item.id) >= item.available || submitting()" (click)="add(item,1)">+</button></div>
+            </article>
+          }</div>
+        </section>
+        <aside class="basket" aria-label="Your pickup request"><h2>Your pickup request</h2>@if (!basket.lines().length) { <p class="basket-empty">Add items from the daily list.</p> } @else { <ul class="basket-lines">@for (line of basket.lines(); track line.item.id) { <li><div><strong>{{line.item.name}}</strong><small>{{line.quantity}} × {{line.item.price_cents / 100 | currency}} / {{line.item.unit}}</small></div><span>{{line.quantity * line.item.price_cents / 100 | currency}}</span></li> }</ul> }
+          <div class="total"><span>Estimated total</span><strong>{{basket.total() / 100 | currency}}</strong></div><p class="muted small">Final total confirmed by phone. Pay at pickup.</p><button class="wide" [disabled]="!basket.count() || submitting()" (click)="beginCheckout()">Review & request pickup</button><p class="small">Orders need confirmation from the stand.</p>
+        </aside>
+      </div>
+      @if (checkingOut() && basket.count()) {
+        <section id="checkout" class="checkout"><div><h2>Pickup details</h2><p>Pickup: <strong>{{friendlyDay(basket.date())}}</strong><br>4 Friendship Road, Friendship, MD</p><p>We'll call to confirm availability, your total, and a pickup time. No online payment is needed.</p></div><form (ngSubmit)="submit()"><label for="customer-name">Your name</label><input id="customer-name" name="name" [(ngModel)]="name" autocomplete="name" required maxlength="100"><label for="customer-phone">Phone number</label><input id="customer-phone" name="phone" [(ngModel)]="phone" type="tel" autocomplete="tel" required maxlength="30" placeholder="410-555-0123"><label for="customer-notes">Anything we should know? <span class="muted">(optional)</span></label><textarea id="customer-notes" name="notes" [(ngModel)]="notes" maxlength="500" rows="3" placeholder="A preferred pickup time or a question about your order"></textarea><label class="check"><input type="checkbox" name="agreed" [(ngModel)]="agreed" required><span>I understand my order needs a phone confirmation before pickup.</span></label>@if (error()) { <p class="error" role="alert">{{error()}}</p> }<button class="wide" [disabled]="submitting() || !agreed">{{submitting() ? 'Sending your request…' : 'Send pickup request'}}</button><p class="small muted">Your name and phone number are used to arrange this pickup.</p></form></section>
+      }
+    }
+  </div>
+}
