@@ -27,7 +27,7 @@ services:
         value: "true"
       - key: SQUARE_ENVIRONMENT
         value: sandbox
-      - key: SMS_ENABLED
-        value: "false"
       - key: SMS_MODE
         value: test
+      # Credentials, SMS_ENABLED, and SMS_TEST_TO are managed privately in
+      # Render Environment settings. Omission preserves them on future syncs.
